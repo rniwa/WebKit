@@ -5181,7 +5181,7 @@ NSDragOperation WebViewImpl::dragSourceOperationMask(NSDraggingSession *, NSDrag
 void WebViewImpl::draggingSessionWillBegin(NSDraggingSession *session, NSPoint point)
 {
 #if ENABLE(DRAG_SOURCE_CUSTOMIZATION)
-    [view() _web_draggingSession:session willBeginAtPoint:point];
+    [m_view.get() _web_draggingSession:session willBeginAtPoint:point];
 #endif
 }
 
@@ -5192,7 +5192,7 @@ void WebViewImpl::draggingSessionEnded(NSDraggingSession *session, NSPoint endPo
     [appKitGestureController() draggingSessionEnded:session];
 #endif
 #if ENABLE(DRAG_SOURCE_CUSTOMIZATION)
-    [view() _web_draggingSession:session endedAtPoint:endPoint operation:operation];
+    [m_view.get() _web_draggingSession:session endedAtPoint:endPoint operation:operation];
 #endif
 }
 
@@ -8836,7 +8836,7 @@ void WebViewImpl::setRefreshController(NSRefreshController *refreshController)
     m_refreshController = refreshController;
 
     if (m_refreshController) {
-        [m_view addSubview:[m_refreshController refreshControl] positioned:NSWindowAbove relativeTo:nil];
+        [m_view.get() addSubview:[m_refreshController refreshControl] positioned:NSWindowAbove relativeTo:nil];
 
         // Ensure the refresh control's layer is above the web content layers
         [[m_refreshController refreshControl] setWantsLayer:YES];
@@ -8849,7 +8849,7 @@ void WebViewImpl::setRefreshController(NSRefreshController *refreshController)
 
         updateRefreshControllerFrame();
 #if ENABLE(MANAGED_REFRESHCONTROL_APPEARANCE)
-        [m_view _updateRefreshControlAppearance];
+        [m_view.get() _updateRefreshControlAppearance];
 #endif
     }
 
@@ -8895,7 +8895,7 @@ void WebViewImpl::updateRefreshControllerFrame()
     if (!m_refreshController)
         return;
 
-    auto viewBounds = [m_view bounds];
+    auto viewBounds = [m_view.get() bounds];
     auto refreshHeight = [[m_refreshController refreshControl] frame].size.height;
 
     auto insets = obscuredContentInsets();
